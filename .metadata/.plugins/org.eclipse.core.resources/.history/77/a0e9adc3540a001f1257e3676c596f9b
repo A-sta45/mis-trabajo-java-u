@@ -1,0 +1,79 @@
+package corte3;
+
+import java.util.Scanner;
+
+public class quizz {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner entrada = new Scanner(System.in);
+		int a[] = new int[10];
+		int b[] = new int[10];
+
+
+			llenar(a);
+			System.out.println(" vector 1");
+			mostrar(a);
+			System.out.println("\n" +elementos(a));
+	}
+
+	private static void llenar(int a[] ) {	
+	      for (int i = 0; i< 10; i++  ) {
+		  a[i] = (int)((Math.random()*5)+1);
+		 
+	     }
+	   }
+	  private static void mostrar(int a[]) {	
+	     for (int  p = 0; p < 10 ; p++  ) {
+	     System.out.print(a[p]+ "\t");
+	      }
+	   }
+	  private static int[]  elementos(int a[]) {
+		 int s = 0;  
+		int b[] = new int[10];	
+		for (int  p = 0; p < 10 ; p++  ) {
+		if (a[0] == a[p] ) {
+			s++;
+			b[0] = a[0];
+		}
+		if (a[1] == a[p] ) {
+			s++;
+			b[1] = a[1];
+		}
+		if (a[2] == a[p] ) {
+			s++;
+			b[2] = a[2];
+		}
+		if (a[3] == a[p] ) {
+			s++;
+			b[3] = a[3];
+		}
+		if (a[4] == a[p] ) {
+			s++;
+			b[4] = a[4];
+		}
+		if (a[5] == a[p] ) {
+			s++;
+			b[5] = a[5];
+		}if (a[6] == a[p] ) {
+			s++;
+			b[6] = a[6];
+		}
+		if (a[7] == a[p] ) {
+			s++;
+			b[7] = a[7];
+		}
+	    	if (a[8] == a[p] ) {
+			 s++;
+			 b[8] = a[8];
+		}
+	    	 if (a[9] == a[p] ) {
+			 s++;
+			 b[9] = a[9];
+		  }
+	  }
+
+		return b;
+		}
+	    
+}

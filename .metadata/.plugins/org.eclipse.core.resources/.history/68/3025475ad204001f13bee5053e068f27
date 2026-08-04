@@ -1,0 +1,33 @@
+package corte3;
+
+public class matrices_1 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		int mat[][]= new int [4][3];
+		//
+		llenarmat (mat, 4,3);
+		mostramat(mat, 4,3);
+
+	}
+
+	private static void mostramat(int[][] mat, int i, int j) {
+		// TODO Auto-generated method stub
+		for (int f=0; f<i; f++) {
+			for(int c=0;c<j;c++) {
+			System.out.print(mat[f][c]+ "\t");
+			}
+			System.out.println();
+			}
+	}
+
+	private static void llenarmat(int[][] mat, int i, int j) {
+		// TODO Auto-generated method stub
+	for (int f=0; f<i; f++) {
+		for(int c=0;c<j;c++) {
+			mat[f][c]=(int)(Math.random()*10);
+		}
+	}	
+	}
+
+}

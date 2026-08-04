@@ -1,0 +1,15 @@
+package juego.Controles;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.stage.Stage;
+
+public class felicidades {
+
+    @FXML
+    private void salirJuego(ActionEvent event) {
+        // Cierra la ventana actual
+        Stage stage = (Stage) ((Button) event.getSource()).getScene().getWindow();
+        stage.close();
+    }
+}

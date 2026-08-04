@@ -1,0 +1,61 @@
+// Componente base
+interface Texto {
+    String mostrar();
+}
+
+// Componente concreto
+class TextoSimple implements Texto {
+    public String mostrar() {
+        return "Hola";
+    }
+}
+
+// Decorador base
+abstract class DecoradorTexto implements Texto {
+    protected Texto texto;
+
+    public DecoradorTexto(Texto texto) {
+        this.texto = texto;
+    }
+
+    public String mostrar() {
+        return texto.mostrar();
+    }
+}
+
+// Decorador concreto: Negrita
+class Negrita extends DecoradorTexto {
+    public Negrita(Texto texto) {
+        super(texto);
+    }
+
+    public String mostrar() {
+        return "<b>" + texto.mostrar() + "</b>";
+    }
+}
+
+// Decorador concreto: Cursiva
+class Cursiva extends DecoradorTexto {
+    public Cursiva(Texto texto) {
+        super(texto);
+    }
+
+    public String mostrar() {
+        return "<i>" + texto.mostrar() + "</i>";
+    }
+}
+
+//Clase principal
+public class Main {
+ public static void main(String[] args) {
+     Texto textoNormal = new TextoSimple();
+     Texto textoNegrita = new Negrita(new TextoSimple());
+     Texto textoCursiva = new Cursiva(new TextoSimple());
+     Texto textoNegritaCursiva = new Cursiva(new Negrita(new TextoSimple()));
+
+     System.out.println("Normal: " + textoNormal.mostrar());
+     System.out.println("Negrita: " + textoNegrita.mostrar());
+     System.out.println("Cursiva: " + textoCursiva.mostrar());
+     System.out.println("Negrita y cursiva: " + textoNegritaCursiva.mostrar());
+ }
+}

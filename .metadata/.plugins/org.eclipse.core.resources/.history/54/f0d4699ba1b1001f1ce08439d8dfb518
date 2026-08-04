@@ -1,0 +1,71 @@
+package juego.Controles;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.text.Text;
+import java.util.List;
+
+public class felicidades {
+
+    @FXML
+    private Text txtResultados;
+
+    @FXML
+    private Text txtDetalleRespuestas;
+
+    private static int preguntasCorrectas;
+    private static int preguntasIncorrectas;
+    private static List<String> detallesTeoria;
+    private static List<String> detallesCircuitos;
+    private static List<String> detallesComponentes;
+
+    // Método para establecer los datos del resumen
+    public static void setResultados(int correctas, int incorrectas, 
+                                      List<String> teoria, 
+                                      List<String> circuitos, 
+                                      List<String> componentes) {
+        preguntasCorrectas = correctas;
+        preguntasIncorrectas = incorrectas;
+        detallesTeoria = teoria;
+        detallesCircuitos = circuitos;
+        detallesComponentes = componentes;
+    }
+
+    // Inicializar la vista
+    @FXML
+    public void initialize() {
+        txtResultados.setText(
+            "Preguntas correctas: " + preguntasCorrectas + "\nPreguntas incorrectas: " + preguntasIncorrectas
+        );
+
+        StringBuilder detalleTexto = new StringBuilder("Detalles:\n");
+
+        detalleTexto.append("Teoría:\n");
+        for (String detalle : detallesTeoria) {
+            detalleTexto.append("  ").append(detalle).append("\n");
+        }
+
+        detalleTexto.append("\nCircuitos:\n");
+        for (String detalle : detallesCircuitos) {
+            detalleTexto.append("  ").append(detalle).append("\n");
+        }
+
+        detalleTexto.append("\nComponentes:\n");
+        for (String detalle : detallesComponentes) {
+            detalleTexto.append("  ").append(detalle).append("\n");
+        }
+
+        txtDetalleRespuestas.setText(detalleTexto.toString());
+    }
+
+    // Método para salir del juego
+    @FXML
+    private void salirJuego() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Salir");
+        alert.setHeaderText("Gracias por jugar.");
+        alert.setContentText("¡Nos vemos pronto!");
+        alert.showAndWait();
+        System.exit(0);
+    }
+}

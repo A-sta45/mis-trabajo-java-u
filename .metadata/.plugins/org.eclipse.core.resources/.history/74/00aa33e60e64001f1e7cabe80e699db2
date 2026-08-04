@@ -1,0 +1,48 @@
+package listas;
+
+public class lista {
+       protected nodo inicio, fin;
+       // constructor
+       public lista() {
+    	   inicio = null;
+    		fin = null;	   
+       }
+       //METODO LISTA VACIA
+       public boolean listaVacia() {
+    	 if(inicio == null){
+    		 return true; 
+    	 }else {
+    		 return false;
+    	 }
+       }
+       // metodo para agregar al inicio
+       public void agregarInicio(int elemento) {
+    	   inicio = new nodo(elemento, inicio);
+           if (fin == null) {
+        	   fin = inicio;
+           }
+       }
+       // metodo para insertar al final
+       
+       public void insertarFinal( int elemento) {
+    	   if(!listaVacia()) {
+    		   fin.siguiente = new nodo(elemento);
+    		   fin = fin.siguiente;
+    	   }else {
+    		   inicio = fin =new nodo(elemento);
+    	   } 
+    	   
+       }
+       
+       // mostrar la lista
+       public void mostrarLista() {
+    	   nodo recorrer = inicio;
+    	   System.out.println("");
+    	   System.out.println("la lista existente\n");
+    	   while(recorrer != null) {
+    		   System.out.print("["+ recorrer.dato+"]--");
+    		   recorrer = recorrer.siguiente;
+    	   }
+       }
+
+}

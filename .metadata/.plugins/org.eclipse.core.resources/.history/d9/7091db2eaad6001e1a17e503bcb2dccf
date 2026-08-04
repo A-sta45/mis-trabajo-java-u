@@ -1,0 +1,23 @@
+package clases;
+
+import javax.swing.JOptionPane;
+
+public class menu2 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+		
+		int r;
+		r = JOptionPane.showConfirmDialog(null, "seguro quieres salir");
+		System.out.println(r);
+		
+		
+		
+		String sMenu, sN1, sN2;
+		
+		sMenu = "menu\n+ suma\n-Resta\n* multiplicacion\n/ divicion\nOpcion";
+		JOptionPane.showInputDialog(null, sMenu);
+	}
+
+}

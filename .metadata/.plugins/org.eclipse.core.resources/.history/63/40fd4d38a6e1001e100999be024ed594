@@ -1,0 +1,19 @@
+package parciales;
+import java.util.Scanner;
+public class parcial3 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		int n, i, j, x = 0 ;
+	    Scanner entrada = new Scanner(System.in);
+		System.out.print( "escribe n para determinar la suma");
+		n = entrada.nextInt();
+		for(i = 1 ; i<= n  ; i++) {
+		j  = 1/i;
+		x = x + j;
+		System.out.print(x);
+		}
+		
+	}
+
+}

@@ -1,0 +1,11 @@
+package whileee;
+
+public class jurandom {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+int n;
+ n = (int)(Math.random()*2) ;
+	}
+
+}

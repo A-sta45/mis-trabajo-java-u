@@ -1,0 +1,14 @@
+package patrónStrategy;
+
+public class FixedDiscount implements DiscountStrategy {
+    private double discountAmount;
+
+    public FixedDiscount(double discountAmount) {
+        this.discountAmount = discountAmount;
+    }
+
+    @Override
+    public double applyDiscount(double price) {
+        return price - discountAmount > 0 ? price - discountAmount : 0;
+    }
+}

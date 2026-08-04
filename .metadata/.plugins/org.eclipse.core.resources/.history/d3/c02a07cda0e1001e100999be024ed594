@@ -1,0 +1,45 @@
+package parciales;
+import java.util.Scanner;
+public class parcialj2 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+int a, b , x , y, f;
+Scanner entrada = new Scanner(System.in);
+System.out.print( "escriba las cordenadas de la esquina superior (a,b)");
+System.out.print( "escribe a");
+a = entrada.nextInt();
+System.out.print( "escribe b");
+b = entrada.nextInt();
+System.out.print( "ecriba las codenadas del punto (x,y)");
+System.out.print( "\nescribe x");
+x = entrada.nextInt();
+System.out.print( "escribe y");
+y = entrada.nextInt();
+if (2 < 1 ) {
+f = 1;
+}
+
+switch('f'){
+case 1:
+System.out.println("a");
+break;
+case 2:
+System.out.println("");
+break;
+case 3 :
+System.out.println("");
+break;
+case 4:
+System.out.println("");
+break;
+//1 x mas cerca  a y y a 0
+//2 x  mas cerca 0 y y  cerca b
+//3 x c 0 y y c 0
+//4 x c a y y c b
+
+
+}
+	}
+
+}

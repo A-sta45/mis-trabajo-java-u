@@ -1,0 +1,56 @@
+package Rokola;
+
+import java.util.Scanner;
+
+public class main {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		 rokola rockola = new rokola();
+	        Scanner scanner = new Scanner(System.in);
+	        boolean salir = false;
+
+	        while (!salir) {
+	            System.out.println("\n--- Menú Rockola ---");
+	            System.out.println("1. Agregar canción");
+	            System.out.println("2. Ver canciones en la cola");
+	            System.out.println("3. Ver total de canciones en la cola");
+	            System.out.println("4. Ver primera y última canción");
+	            System.out.println("5. Reproducir canción");
+	            System.out.println("6. Salir");
+	            System.out.print("Seleccione una opción: ");
+	            int opcion = scanner.nextInt();
+	            scanner.nextLine(); // limpiar buffer
+
+	            switch (opcion) {
+	                case 1:
+	                    System.out.print("Ingrese el nombre de la canción: ");
+	                    String nombre = scanner.nextLine();
+	                    System.out.print("Ingrese la duración de la canción (en segundos): ");
+	                    int duracion = scanner.nextInt();
+	                    rockola.agregarCancion(nombre, duracion);
+	                    break;
+	                case 2:
+	                    rockola.verCanciones();
+	                    break;
+	                case 3:
+	                    rockola.verTotalCanciones();
+	                    break;
+	                case 4:
+	                    rockola.verPrimeraYUltimaCancion();
+	                    break;
+	                case 5:
+	                    rockola.reproducirCancion();
+	                    break;
+	                case 6:
+	                    salir = true;
+	                    System.out.println("Saliendo de la Rockola...");
+	                    break;
+	                default:
+	                    System.out.println("Opción no válida. Intente de nuevo.");
+	            }
+	        }
+	        scanner.close();
+	    }
+
+}

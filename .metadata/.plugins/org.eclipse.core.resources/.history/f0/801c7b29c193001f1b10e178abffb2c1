@@ -1,0 +1,85 @@
+package parcial2;
+import javax.swing.JOptionPane;
+
+public class tareas {
+
+
+		private nodo inicio, fin;
+		//constructor
+		public tareas() {
+			inicio  = fin = null;
+		}
+		// metodos de lista
+		// lista vacia
+		public boolean listaVacia() {
+			return inicio == null;
+		}
+		// metodo para agregar al final
+		public void agregarFinal( String tarea) {
+			if (!listaVacia()) {
+				fin = new nodo(null, fin, tarea);
+				fin.anterior.siguiente = fin;
+			}else {
+				inicio= fin= new nodo(tarea);
+				}
+		}
+		// metodo apra agregar al inicio
+		public void agregarInicio (String tarea) {
+		if (!listaVacia()) {
+			inicio = new nodo(inicio,null, tarea);
+			inicio.siguiente.anterior = inicio;
+		}else {
+			inicio= fin= new nodo(tarea);
+		     }
+		}
+		// metodo para mostar de inicio a fin
+		public void mostarInicioFin() {
+			if (!listaVacia()) {
+				String lista = "<==>";
+				nodo auxiliar=inicio;
+				while(auxiliar != null) {
+					lista = lista + "[" + auxiliar.tarea + "]<==>";
+					auxiliar = auxiliar.siguiente;
+							
+				}
+		JOptionPane.showMessageDialog(null, lista, "MOSTRANDO LISTA",JOptionPane.INFORMATION_MESSAGE);
+			}
+		}
+		//metodo para eliminar inicio
+		public String eliminarInicio() {
+			String elemento = inicio.tarea;
+			if(inicio==fin) {
+				inicio = fin= null;
+			}else {
+				inicio= inicio.siguiente;
+				inicio.anterior = null;
+				
+			}
+			return elemento;
+		}
+		// metodo para mostrar de fin a inicio
+		public void MostrarFinInicio() {
+			if (!listaVacia()) {
+				String lista = "<==>";
+				nodo auxiliar=fin;
+				while(auxiliar != null) {
+					lista = lista + "[" + auxiliar.tarea + "]<==>";
+					auxiliar = auxiliar.anterior;
+						
+			}
+				JOptionPane.showMessageDialog(null, lista, "MOSTRANDO LISTA",JOptionPane.INFORMATION_MESSAGE);
+			}
+		}
+		// metodo para eliminar al final
+		public String eliminarFin() {
+			String elemento = fin.tarea;
+			if(inicio==fin) {
+				fin = inicio= null;
+			}else {
+				fin= fin.anterior;
+				fin.siguiente = null;
+				
+			}
+			return elemento;
+		}
+	}

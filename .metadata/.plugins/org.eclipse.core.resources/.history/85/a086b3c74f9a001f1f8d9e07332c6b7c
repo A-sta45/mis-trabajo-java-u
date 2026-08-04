@@ -1,0 +1,13 @@
+package Rokola;
+
+public class NodoCola {
+
+	int dato;
+	String cancion;
+	NodoCola siguiente;
+	public NodoCola(int _dato, String _cancion) {
+		cancion = _cancion;
+		dato = _dato;
+		siguiente = null;
+	}
+}

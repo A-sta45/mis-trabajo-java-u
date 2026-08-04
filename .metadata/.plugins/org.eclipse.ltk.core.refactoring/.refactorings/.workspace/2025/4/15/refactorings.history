@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Delete resource &apos;AutomataSimulator&apos;" deleteContents="false" description="Delete resource &apos;AutomataSimulator&apos;" element1="/AutomataSimulator" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1744058102184"/>&#x0A;<refactoring comment="Delete resource &apos;AutomataSimulator&apos;" deleteContents="true" description="Delete resource &apos;AutomataSimulator&apos;" element1="/AutomataSimulator" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1744085499806"/>
+</session>

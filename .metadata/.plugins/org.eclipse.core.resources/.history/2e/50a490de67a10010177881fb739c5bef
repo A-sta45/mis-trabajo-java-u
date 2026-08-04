@@ -1,0 +1,18 @@
+package Observer;
+
+import java.util.Observable;
+
+public class BankAccount extends Observable {
+    private double balance;
+
+    public void addAmount(double amount) {
+        balance += amount;
+        setChanged();              // Marca que hay un cambio
+        notifyObservers(balance);  // Notifica a todos los observadores con el nuevo saldo
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+

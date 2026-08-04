@@ -1,0 +1,24 @@
+package parciales;
+import java.util.Scanner;
+public class parcial22 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+	Scanner entrada = new Scanner(System.in);
+	System.out.println("");
+	int n = entrada.nextInt();
+	
+	}
+	
+    private static int suma(int n) {
+    int	j, s = 0, v = 3;
+    for(int i = 0; i<= n; i++) {
+    v = v + 2;
+    j = (1/v + 1/v - 1/i); 	
+    s = s + j -1;	
+    	
+    } 
+    	
+    return s;	
+    }
+}

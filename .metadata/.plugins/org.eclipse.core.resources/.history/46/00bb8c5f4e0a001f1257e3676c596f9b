@@ -1,0 +1,30 @@
+package corte3;
+
+import java.util.Scanner;
+
+public class quizz {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner entrada = new Scanner(System.in);
+		System.out.println("cuantos ele3mentos");
+		int n =entrada.nextInt(); 
+		int a[] = new int[10];
+		//int a2[]=new int[x];
+
+			llenar(a);
+			System.out.println(" vector 1");
+			mostrar(a);
+	}
+	  private static void llenar(int a[] ) {	
+	      for (int i = 0; i< 10; i++  ) {
+		  a[i] = (int)(Math.random()*6);
+	     }
+	   }
+	  private static void mostrar(int a[]) {	
+	     for (int  p = 0; p < 10 ; p++  ) {
+	     System.out.print(a[p]+ "\t");
+	      }
+	   }
+
+}

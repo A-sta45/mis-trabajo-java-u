@@ -1,0 +1,22 @@
+package forwork;
+import java.util.Scanner; 
+public class menornumero {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner entrada = new Scanner(System.in);
+	    int n, x, y = 0;
+	    System.out.println( "escriba la cantidad de numeros que vas a dijistar");
+		n = entrada.nextInt();
+		for (int a=1; a<=n; a++ ) {
+			System.out.println( "escribe un numero");
+			x = entrada.nextInt();
+			y = x;
+			if (x >= y) { 
+			y = y;
+			}else {y = x;}
+		}
+		System.out.println( "la cantidad minima es " +y);
+	}
+
+}

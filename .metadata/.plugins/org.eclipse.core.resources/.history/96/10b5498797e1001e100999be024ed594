@@ -1,0 +1,15 @@
+package parciales;
+import java.util.Scanner;
+public class parcial {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+	int año, dia, mes;	
+	Scanner entrada = new Scanner(System.in);
+	System.out.print( "escribe la fecha en hora militar de forma hh:mm:ss");
+    dia =  entrada.nextInt(); mes = entrada.nextInt(); 
+	
+	
+	}
+
+}

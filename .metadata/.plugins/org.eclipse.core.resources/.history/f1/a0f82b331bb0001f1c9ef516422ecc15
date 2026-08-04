@@ -1,0 +1,68 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class ElectroDesafio {
+    private static ArrayList<Pregunta> preguntas = new ArrayList<>();
+    private static int puntaje = 0;
+
+    public static void juego (String[] args) {
+        inicializarPreguntas();
+        System.out.println("¡Bienvenido a ElectroDesafío!");
+        System.out.println("Pon a prueba tus conocimientos en electrónica.");
+
+        Scanner scanner = new Scanner(System.in);
+        for (Pregunta pregunta : preguntas) {
+            System.out.println("\n" + pregunta.getEnunciado());
+            String[] opciones = pregunta.getOpciones();
+            for (int i = 0; i < opciones.length; i++) {
+                System.out.println((i + 1) + ". " + opciones[i]);
+            }
+
+            System.out.print("Selecciona tu respuesta (1-" + opciones.length + "): ");
+            int respuesta = scanner.nextInt();
+
+            if (respuesta - 1 == pregunta.getRespuestaCorrecta()) {
+                System.out.println("¡Correcto!");
+                puntaje += 10; // Aumenta 10 puntos por respuesta correcta
+            } else {
+                System.out.println("Incorrecto. La respuesta correcta es: " +
+                        opciones[pregunta.getRespuestaCorrecta()]);
+                puntaje -= 5; // Penalización de 5 puntos por respuesta incorrecta
+            }
+        }
+
+        System.out.println("\n¡Juego terminado!");
+        System.out.println("Tu puntuación final es: " + puntaje);
+
+        scanner.close();
+    }
+
+    public static void inicializarPreguntas() {
+        preguntas.add(new Pregunta(
+                "¿Cuál es la unidad de resistencia eléctrica?",
+                new String[]{"Ohmio", "Amperio", "Voltio", "Faradio"},
+                0
+        ));
+        preguntas.add(new Pregunta(
+                "¿Qué tipo de componente es un transistor?",
+                new String[]{"Resistor", "Capacitor", "Dispositivo activo", "Diodo"},
+                2
+        ));
+        preguntas.add(new Pregunta(
+                "¿Qué ley relaciona voltaje, corriente y resistencia?",
+                new String[]{"Ley de Coulomb", "Ley de Ohm", "Ley de Kirchhoff", "Ley de Faraday"},
+                1
+        ));
+        preguntas.add(new Pregunta(
+                "¿Qué mide un multímetro?",
+                new String[]{"Resistencia", "Corriente", "Voltaje", "Todas las anteriores"},
+                3
+        ));
+    }
+
+    public static int verificarRespuesta(Pregunta pregunta, int respuestaUsuario) {
+
+
+        return respuestaUsuario;
+    }
+}

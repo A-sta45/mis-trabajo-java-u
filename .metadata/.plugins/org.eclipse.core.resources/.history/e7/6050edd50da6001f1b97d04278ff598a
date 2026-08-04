@@ -1,0 +1,36 @@
+package arboles1;
+
+public class ArbolBinario {
+	
+	NodoArbol raiz;
+	//definicion de atributos 
+		public ArbolBinario() {
+		raiz = null;
+		}
+		//metodo para insertar nodos en el arbol
+			public void agregarNodo(int dato, String nombre) {
+				NodoArbol navidenio = new NodoArbol (dato, nombre);
+				if (raiz == null) {
+					raiz = navidenio;
+				}else{
+					NodoArbol auxiliar = raiz;
+					NodoArbol padre;//es padre si tiene hijos
+					while(true) {
+						padre = auxiliar;
+						if(dato < auxiliar.dato) {
+							auxiliar = auxiliar.hijoIzquierdo;
+							if(auxiliar == null){
+								padre.hijoIzquierdo = navidenio;
+								return; //permite terminar un metodo de tipo vacio 
+							}
+						}else{
+							auxiliar = auxiliar.hijoIzquierdo;
+							if(auxiliar == null) {
+								padre.hijoDerecho = navidenio;
+								return;
+							}
+						}
+					}
+				}
+			}
+		}

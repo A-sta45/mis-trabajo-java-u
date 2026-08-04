@@ -1,0 +1,27 @@
+package parciales;
+import java.util.Scanner;
+public class parcial {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+	int hh, mm, ss, t;	
+	Scanner entrada = new Scanner(System.in);
+	System.out.print( "escribe las fechas en hora militar de forma hh:mm:ss");
+	System.out.print( "escribe las horas ");
+	hh = entrada.nextInt();
+	System.out.print( "escribe los minutos ");
+	mm = entrada.nextInt();
+	System.out.print( "escribe los segundos ");
+	ss =entrada.nextInt(); 
+	for (int i = 1; i<= 1 ; i++) {
+    	System.out.print( "escribe las horas ");
+    	hh = entrada.nextInt();
+    	System.out.print( "escribe los minutos ");
+    	mm = entrada.nextInt();
+    	System.out.print( "escribe los segundos ");
+    	ss =entrada.nextInt();    
+    } 
+	
+	}
+
+}

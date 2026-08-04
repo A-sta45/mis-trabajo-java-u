@@ -1,0 +1,30 @@
+package Observer;
+import java.util.Observable;
+import java.util.Observer;
+
+public class BankExpense implements Observer {
+    private String type;
+    private double totalCalculated = 0;
+    private final double rateCoefficient;
+
+    public BankExpense(String type, double rateCoefficient) {
+        this.type = type;
+        this.rateCoefficient = rateCoefficient;
+    }
+
+    @Override
+    public void update(Observable o, Object arg) {
+        if (arg instanceof Double) {
+            totalCalculated = ((Double) arg) * rateCoefficient;
+            System.out.println("Actualizado " + type + ": " + totalCalculated);
+        }
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public double getTotalCalculated() {
+        return totalCalculated;
+    }
+}

@@ -1,0 +1,25 @@
+package recursividad;
+import java.util.Scanner;
+public class recur1 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		int  x,f;
+		Scanner entrada = new Scanner(System.in);
+		System.out.print("el numero hasta el limite de la suma");
+		x= entrada.nextInt();	
+		f = suma(x);
+		System.out.println("la suma de 1 hasta "+ x + " es igual " +f );
+	}
+
+	private static int suma(int x) {
+		// TODO Auto-generated method stub
+		int t=1, f=0;
+		if (t <=x)
+		t++;
+		f = f + t; 
+		suma(x);
+		return(f);
+	}
+
+}

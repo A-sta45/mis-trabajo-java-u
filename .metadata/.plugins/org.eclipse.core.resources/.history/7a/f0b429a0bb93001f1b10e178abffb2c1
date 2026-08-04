@@ -1,0 +1,65 @@
+package parcial2;
+
+import javax.swing.JOptionPane;
+
+public class main {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+int opcion;
+		
+		tareas tareas1 = new tareas();
+		do {
+			opcion = Integer.parseInt(JOptionPane.showInputDialog("*** menu de opciones***\n"
+					                                              +"1. agregar tarea de menor preoridad\n" 
+					                                              +"2. agregar tarea de mayor preoridad\n"
+					                                              +"3. elimanr tarea mayor preoritaria \n "
+					                                              +"4. elimanr tarea menor preoritaria \n"
+					                                              +"5. mostrar en horde ascendente y descendente \n"
+					                                              +"6. xxxxxxxxxxxxxxxx\n" 
+					                                              +"7. salir "));
+			switch(opcion) {
+			    case 1:
+			    	String tareai = JOptionPane.showInputDialog("Agregue tarea de menor prioridad:");
+			    	tareas1.agregarInicio(tareai);
+			    	break;
+			    case 2:
+			    	String tareaf = JOptionPane.showInputDialog("Agregue tarea de menor prioridad:");
+			    	tareas1.agregarFinal(tareaf);
+			    	break;
+			    case 3:
+			    	if (!tareas1.listaVacia()) {
+                    String tarea = tareas1.eliminarInicio();
+			    	JOptionPane.showMessageDialog(null,"La tarea eliminada" +tarea, "estamos eliminado tarea", JOptionPane.INFORMATION_MESSAGE );
+			    	}else {
+			    		JOptionPane.showMessageDialog(null,"la lista esta vacia");
+			    	}
+			    	break;
+			    case 4:
+			    	if (!tareas1.listaVacia()) {
+			    	String tarea = tareas1.eliminarFin();
+			    	JOptionPane.showMessageDialog(null,"La tera eliminada es" +tarea, " estamos eliminado", JOptionPane.INFORMATION_MESSAGE );
+			    	}else {
+			    		JOptionPane.showMessageDialog(null,"La lista esta vacia");
+			    	}
+			    	break;
+			    case 5:
+			    	 tareas1.mostarInicioFin();
+			    	 tareas1.MostrarFinInicio();
+			    	break;
+			    case 7:
+			    	break;
+			    case 8:
+			    	break;
+			    case 6:
+			    	JOptionPane.showInputDialog("vuelva pronto");
+			    	break;
+			    default:
+			    	JOptionPane.showInputDialog("**OPCION INCORRECTA**");
+			    	
+			}
+		} while(opcion!=6);
+		
+	}
+
+}

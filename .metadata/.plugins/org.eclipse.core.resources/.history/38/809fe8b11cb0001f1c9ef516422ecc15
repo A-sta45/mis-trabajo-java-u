@@ -1,0 +1,67 @@
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
+
+public class ElectroDesafio {
+    private ArrayList<Pregunta> preguntas = new ArrayList<>();
+    private int puntaje = 0;
+
+    public ElectroDesafio() {
+        inicializarPreguntas();
+    }
+
+    public void inicializarPreguntas() {
+        preguntas.add(new Pregunta(
+                "¿Cuál es la unidad de resistencia eléctrica?",
+                new String[]{"Ohmio", "Amperio", "Voltio", "Faradio"},
+                0
+        ));
+        preguntas.add(new Pregunta(
+                "¿Qué tipo de componente es un transistor?",
+                new String[]{"Resistor", "Capacitor", "Dispositivo activo", "Diodo"},
+                2
+        ));
+        preguntas.add(new Pregunta(
+                "¿Qué ley relaciona voltaje, corriente y resistencia?",
+                new String[]{"Ley de Coulomb", "Ley de Ohm", "Ley de Kirchhoff", "Ley de Faraday"},
+                1
+        ));
+        preguntas.add(new Pregunta(
+                "¿Qué mide un multímetro?",
+                new String[]{"Resistencia", "Corriente", "Voltaje", "Todas las anteriores"},
+                3
+        ));
+    }
+
+    public void jugar() {
+        for (Pregunta pregunta : preguntas) {
+            // Mostrar la pregunta y opciones con botones
+            int respuestaUsuario = JOptionPane.showOptionDialog(
+                    null, 
+                    pregunta.getEnunciado(), 
+                    "ElectroDesafío", 
+                    JOptionPane.DEFAULT_OPTION, 
+                    JOptionPane.QUESTION_MESSAGE, 
+                    null, 
+                    pregunta.getOpciones(), 
+                    pregunta.getOpciones()[0]
+            );
+
+            if (respuestaUsuario == pregunta.getRespuestaCorrecta()) {
+                JOptionPane.showMessageDialog(null, "¡Correcto!", "Respuesta", JOptionPane.INFORMATION_MESSAGE);
+                puntaje += 10;
+            } else if (respuestaUsuario != JOptionPane.CLOSED_OPTION) { // Si el usuario cierra el cuadro, no penalizamos
+                JOptionPane.showMessageDialog(null, "Incorrecto. La respuesta correcta era: " +
+                        pregunta.getOpciones()[pregunta.getRespuestaCorrecta()], "Respuesta", JOptionPane.ERROR_MESSAGE);
+                puntaje -= 5;
+            } else {
+                JOptionPane.showMessageDialog(null, "No seleccionaste ninguna opción. Se considerará como incorrecta.", 
+                        "Error", JOptionPane.WARNING_MESSAGE);
+                puntaje -= 5;
+            }
+        }
+    }
+
+    public void mostrarPuntaje() {
+        JOptionPane.showMessageDialog(null, "Tu puntaje actual es: " + puntaje, "Puntaje", JOptionPane.INFORMATION_MESSAGE);
+    }
+}

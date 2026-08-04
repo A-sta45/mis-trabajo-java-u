@@ -1,0 +1,16 @@
+package whileee;
+import java.util.Scanner;
+public class jurandom {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+Scanner entrada = new Scanner(System.in);
+int n, r =0, t;
+ n = (int)((Math.random()*100)+1) ;
+ while (r != n) {
+	 System.out.println("digite el numero "); 
+t = entrada.nextInt();
+ }
+	}
+
+}

@@ -1,0 +1,17 @@
+package listas;
+
+public class lista {
+       protected nodo inicio, fin;
+       // constructor
+       public lista() {
+    	   inicio = null;
+    		fin = null;	   
+       }
+       // metodo para agragr al inicio
+       public void agregarInicio(int elemento) {
+    	   inicio = new nodo(elemento, inicio);
+           if (fin == null) {
+        	   fin = inicio;
+           }
+       }
+}

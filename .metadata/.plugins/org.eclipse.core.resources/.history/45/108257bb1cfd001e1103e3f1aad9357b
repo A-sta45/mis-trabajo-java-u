@@ -1,0 +1,33 @@
+package parciales;
+import java.util.Scanner;
+public class parcial2 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	int y, x, o, u, s = 0 ;
+	float m,n;
+	Scanner entrada = new Scanner(System.in);
+	System.out.println("escriba la poblacion del pais A");
+	System.out.println("recuerde que la poblacion tiene que ser menor a la B");
+	x = entrada.nextInt();
+	System.out.println("escriba la poblacion del pais B");
+	System.out.println("recuerde que la poblacion tiene que ser menor a la B");
+	y = entrada.nextInt();
+	System.out.println("el porsentaje del crecimiento de la poblacón del pais A ");
+	m = entrada.nextFloat();
+	System.out.println("el porsentaje del crecimiento de la poblacón del pais B ");
+	n = entrada.nextFloat();
+	o = y %(int) n ;
+	System.out.println(o);
+	u = (int)m % x ;
+	System.out.println(u);
+	while(y < x) {
+		y = y + o;
+		x = y + u;		
+		s++;
+	}
+	System.out.println("la cantidad de años de que paso para que el pais B " +s);
+	}
+
+}

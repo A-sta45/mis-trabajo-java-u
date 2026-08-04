@@ -1,0 +1,83 @@
+package juego.Controles;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.ToggleGroup;
+import javafx.stage.Stage;
+
+public class ComponentesController {
+
+    @FXML
+    private RadioButton btn2; // Respuesta correcta para la primera pregunta (Resistencia)
+
+    @FXML
+    private RadioButton btn6; // Respuesta correcta para la segunda pregunta (Condensador)
+
+    @FXML
+    private ToggleGroup grupo1;
+
+    @FXML
+    private ToggleGroup grupo2;
+
+    @FXML
+    private Button btnSwitchWindow7;
+
+    @FXML
+    private Button submitButton;
+
+    /**
+     * Método para manejar el botón "ATRÁS".
+     * Cambia la ventana actual a la anterior.
+     */
+    @FXML
+    private void switchWindow7(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/juego/Ventanas/Teoria.fxml"));
+            Parent root = loader.load();
+            Scene scene = new Scene(root);
+            Stage stage = (Stage) btnSwitchWindow7.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Método para manejar el botón "RESPONDER".
+     * Verifica si las respuestas seleccionadas son correctas.
+     */
+    @FXML
+    private void handleSubmit(ActionEvent event) {
+        RadioButton selected1 = (RadioButton) grupo1.getSelectedToggle();
+        RadioButton selected2 = (RadioButton) grupo2.getSelectedToggle();
+
+        if (selected1 == null || selected2 == null) {
+            showAlert("Error", "Debes responder ambas preguntas.");
+            return;
+        }
+
+        if (selected1.equals(btn2) && selected2.equals(btn6)) {
+            showAlert("Correcto", "¡Respuestas correctas! Volviendo a la ventana anterior.");
+            switchWindow7(event);
+        } else {
+            showAlert("Incorrecto", "Al menos una respuesta es incorrecta. Inténtalo de nuevo.");
+        }
+    }
+
+    /**
+     * Muestra un cuadro de diálogo con el mensaje especificado.
+     */
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+}

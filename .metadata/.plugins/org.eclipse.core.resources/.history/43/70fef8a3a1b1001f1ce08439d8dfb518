@@ -1,0 +1,64 @@
+package juego.Controles;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.ToggleGroup;
+
+public class TeoriaController {
+
+    @FXML
+    private ToggleGroup grupo1;
+
+    @FXML
+    private ToggleGroup grupo2;
+
+    @FXML
+    private RadioButton btnResistenciaOhmios; // Respuesta correcta de la primera pregunta
+
+    @FXML
+    private RadioButton btnCargaCoulomb; // Respuesta correcta de la segunda pregunta
+
+    /**
+     * Método para manejar el botón "SIGUIENTE".
+     */
+    @FXML
+    private void handleNext(ActionEvent event) {
+        RadioButton selected1 = (RadioButton) grupo1.getSelectedToggle();
+        RadioButton selected2 = (RadioButton) grupo2.getSelectedToggle();
+
+        if (selected1 == null || selected2 == null) {
+            showAlert("Error", "Debes responder todas las preguntas antes de continuar.");
+            return;
+        }
+
+        boolean isCorrect1 = selected1.equals(btnResistenciaOhmios);
+        boolean isCorrect2 = selected2.equals(btnCargaCoulomb);
+
+        if (isCorrect1 && isCorrect2) {
+            showAlert("¡Correcto!", "Respuestas correctas en ambas preguntas.");
+        } else {
+            showAlert("Incorrecto", "Revisa tus respuestas e inténtalo de nuevo.");
+        }
+    }
+
+    /**
+     * Método para mostrar un cuadro de alerta.
+     */
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    /**
+     * Método para manejar el botón "ATRÁS".
+     */
+    @FXML
+    private void SwitchWindow6(ActionEvent event) {
+        // Lógica para cambiar de ventana
+    }
+}

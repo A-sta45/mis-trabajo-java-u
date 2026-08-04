@@ -1,0 +1,14 @@
+package patrónStrategy;
+
+public class PercentageDiscount implements DiscountStrategy {
+    private double percentage; // por ejemplo, 0.15 para 15%
+
+    public PercentageDiscount(double percentage) {
+        this.percentage = percentage;
+    }
+
+    @Override
+    public double applyDiscount(double price) {
+        return price * (1 - percentage);
+    }
+}

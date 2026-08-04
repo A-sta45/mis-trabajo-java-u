@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename compilation unit &apos;patrónStrategy.Mian.java&apos; to &apos;Main.java&apos;&#x0D;&#x0A;- Original project: &apos;sofware&apos;&#x0D;&#x0A;- Original element: &apos;patrónStrategy.Mian.java&apos;&#x0D;&#x0A;- Renamed element: &apos;patrónStrategy.Main.java&apos;" description="Rename compilation unit &apos;Mian.java&apos;" flags="2" id="org.eclipse.jdt.ui.rename.compilationunit" input="/src&lt;patrónStrategy{Mian.java" name="Main.java" references="false" stamp="1759599384704" version="1.0"/>
+</session>

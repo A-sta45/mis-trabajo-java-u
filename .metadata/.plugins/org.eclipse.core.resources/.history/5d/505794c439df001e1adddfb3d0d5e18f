@@ -1,0 +1,18 @@
+package forwork;
+import java.util.Scanner; 
+public class tablasdemulti {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner entrada = new Scanner(System.in);
+		int n, m;
+		System.out.println( "escriba la cantidad de hasta cuanto va ser la tablas de multiplixar");
+		n = entrada.nextInt();
+		System.out.println( "escriba la tabla que quieres hacer");
+		m = entrada.nextInt();
+		for(int x=1; x >=n ; x++) {
+			System.out.println(x+ " x " +m+ "= " +(x*m)  );
+		}
+	}
+
+}

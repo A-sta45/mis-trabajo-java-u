@@ -1,0 +1,84 @@
+package Rokola;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Scanner;
+		
+class Cancion {
+		    private String nombre;
+		    private int duracion; // en segundos
+
+		    public Cancion(String nombre, int duracion) {
+		        this.nombre = nombre;
+		        this.duracion = duracion;
+		    }
+
+		    public String getNombre() {
+		        return nombre;
+		    }
+
+		    public int getDuracion() {
+		        return duracion;
+		    }
+		}
+
+	public class rokola {
+		    private Queue<Cancion> colaCanciones;
+
+		    public rokola() {
+		        this.colaCanciones = new LinkedList<>();
+		    }
+
+		    public void agregarCancion(String nombre, int duracion) {
+		        Cancion cancion = new Cancion(nombre, duracion);
+		        colaCanciones.add(cancion);
+		        System.out.println("Canción agregada: " + nombre);
+		    }
+
+		    public void verCanciones() {
+		        if (colaCanciones.isEmpty()) {
+		            System.out.println("La cola de canciones está vacía.");
+		        } else {
+		            System.out.println("Canciones en la cola:");
+		            for (Cancion cancion : colaCanciones) {
+		                System.out.println("- " + cancion.getNombre() + " (" + cancion.getDuracion() + " segundos)");
+		            }
+		        }
+		    }
+
+		    public void verTotalCanciones() {
+		        System.out.println("Total de canciones en la cola: " + colaCanciones.size());
+		    }
+
+		    public void verPrimeraYUltimaCancion() {
+		        if (colaCanciones.isEmpty()) {
+		            System.out.println("La cola de canciones está vacía.");
+		        } else {
+		            Cancion primera = colaCanciones.peek();
+		            Cancion ultima = null;
+		            for (Cancion cancion : colaCanciones) {
+		                ultima = cancion;
+		            }
+		            System.out.println("Primera canción: " + primera.getNombre());
+		            System.out.println("Última canción: " + (ultima != null ? ultima.getNombre() : "Ninguna"));
+		        }
+		    }
+
+		    public void reproducirCancion() {
+		        if (colaCanciones.isEmpty()) {
+		            System.out.println("No hay canciones para reproducir.");
+		        } else {
+		            Cancion cancionActual = colaCanciones.poll();
+		            System.out.println("Reproduciendo canción: " + cancionActual.getNombre());
+		            try {
+		                Thread.sleep(cancionActual.getDuracion() * 1000);
+		            } catch (InterruptedException e) {
+		                System.out.println("La reproducción fue interrumpida.");
+		            }
+		            System.out.println("Reproducción terminada.");
+		            System.out.println("Canciones restantes en la cola: " + colaCanciones.size());
+		        }
+		    }
+
+		       
+		}
+		

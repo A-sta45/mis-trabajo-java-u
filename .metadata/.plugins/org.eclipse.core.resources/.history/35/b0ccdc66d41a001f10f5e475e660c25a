@@ -1,0 +1,40 @@
+package recursividad;
+
+import java.util.Scanner;
+
+public class ejercicioenclase {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		int  x,f,f1,x1;
+		double e;
+		Scanner entrada = new Scanner(System.in);
+		System.out.print("el numero hasta el limite de la suma");
+		x= entrada.nextInt();	
+		e = suma(x);
+		System.out.print("numero de factorial");
+		x1= entrada.nextInt();
+		f1 =fac(x1);
+		System.out.println("sumatoria = " +e);
+	}
+	
+
+	private static int fac(int n) {
+		if (n == 0)
+		    return 1;
+		else 
+		  return(fac(n-1)*n);
+		
+	   
+	}
+
+
+	private static double suma(int x) {
+		// TODO Auto-generated method stub
+		if (x <= 0) 
+			   return 0;
+		else
+			return 1.0 /fac(x)+ suma(x-1);
+	}
+
+}
